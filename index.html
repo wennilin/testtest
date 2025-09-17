@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>智慧派車｜效率新世代</title>
+  <meta name="description" content="智慧派車系統：司機報到、車輛設定、材積智慧路徑、即時出貨、動態調整、配送追蹤、車輛調度與多倉交接。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220;
+      --fg:#e6ecff;
+      --muted:#9fb2d6;
+      --brand1:#3aa0ff;
+      --brand2:#3ef2c3;
+      --card:#101829;
+      --stroke:#1f2a44;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --maxw: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:"Noto Sans TC", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--fg); background: radial-gradient(1200px 600px at 80% -10%, rgba(58,160,255,.25), rgba(58,242,195,.12) 50%, transparent 70%),
+                       radial-gradient(800px 500px at 10% -10%, rgba(58,242,195,.2), transparent 60%),
+                       var(--bg);
+      line-height:1.65;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--maxw); margin-inline:auto; padding-inline:24px}
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(10px); background:rgba(11,18,32,.6); border-bottom:1px solid var(--stroke)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800}
+    .brand-badge{width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--brand1),var(--brand2)); box-shadow:var(--shadow)}
+    .menu{display:flex; gap:20px}
+    .menu a{opacity:.88}
+    .menu a:hover{opacity:1}
+    .cta{display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,var(--brand1),var(--brand2)); padding:10px 16px; border-radius:12px; color:#001019; font-weight:700}
+    .cta svg{width:18px; height:18px}
+    .hero{position:relative; padding:96px 0 80px; overflow:hidden}
+    .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center}
+    h1{font-size:clamp(28px,4vw,48px); line-height:1.15; margin:0 0 16px}
+    p.lead{font-size:clamp(16px,2vw,20px); color:var(--muted); margin:0 0 24px}
+    .hero-card{background:linear-gradient(180deg,rgba(16,24,41,.66), rgba(16,24,41,.9)); border:1px solid var(--stroke); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px}
+    .hero-map{aspect-ratio:4/3; border-radius:12px; background:
+      radial-gradient(200px 200px at 20% 30%, rgba(58,160,255,.35), transparent 70%),
+      radial-gradient(220px 220px at 80% 70%, rgba(62,242,195,.28), transparent 70%),
+      linear-gradient(180deg, #0e1626, #0a1320);
+      position:relative; overflow:hidden; border:1px solid var(--stroke)}
+    .pin{position:absolute; width:9px; height:9px; border-radius:50%; background:var(--brand2); box-shadow:0 0 0 6px rgba(62,242,195,.16), 0 0 22px rgba(62,242,195,.6)}
+    .route{position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 5px, rgba(58,160,255,.12) 5px 6px)}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .badge{border:1px solid var(--stroke); padding:8px 12px; border-radius:999px; color:var(--muted); font-size:14px}
+    .actions{display:flex; gap:12px; margin-top:10px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid var(--stroke); background:#0e172b}
+    .btn.primary{background:linear-gradient(135deg,var(--brand1),var(--brand2)); color:#001018; font-weight:800}
+    section{padding:80px 0; border-top:1px solid var(--stroke)}
+    .section-title{font-size:28px; margin:0 0 14px}
+    .section-desc{color:var(--muted); margin:0 0 28px}
+    .grid{display:grid; gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2, 1fr)}
+    .card{background:linear-gradient(180deg, rgba(16,24,41,.6), rgba(16,24,41,.9)); border:1px solid var(--stroke); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); transition:transform .25s ease, border-color .25s ease}
+    .card:hover{transform:translateY(-4px); border-color:rgba(58,160,255,.45)}
+    .iconwrap{width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg, rgba(58,160,255,.18), rgba(62,242,195,.18)); display:grid; place-items:center; border:1px solid var(--stroke)}
+    .card h3{margin:12px 0 8px; font-size:18px}
+    .meta{color:var(--muted); font-size:14px}
+    .row{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .screen{aspect-ratio:16/10; border-radius:14px; border:1px solid var(--stroke); background:radial-gradient(200px 140px at 30% 20%, rgba(58,160,255,.18), transparent 60%), #0f182b; position:relative; overflow:hidden}
+    .dashline{position:absolute; inset:0; background:repeating-linear-gradient(0deg, transparent 0 6px, rgba(255,255,255,.04) 6px 7px)}
+    footer{padding:64px 0; color:var(--muted)}
+    .footgrid{display:grid; grid-template-columns:1.2fr .8fr; gap:24px}
+    .chips{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{border:1px dashed var(--stroke); padding:8px 12px; border-radius:999px}
+    @media (max-width: 960px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr 1fr}
+      .row{grid-template-columns:1fr}
+      .footgrid{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .menu{display:none}
+      .grid.cols-3{grid-template-columns:1fr}
+    }
+    .reveal{opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1; transform:none}
+    .input{width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--stroke); background:#0f1729; color:var(--fg)}
+    .input::placeholder{color:#7789b1}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>智慧派車</span>
+      </div>
+      <div class="menu">
+        <a href="#why">引言</a>
+        <a href="#features">核心功能</a>
+        <a href="#innov">創新特色</a>
+        <a href="#value">導入效益</a>
+        <a class="cta" href="#contact" aria-label="聯繫我們">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.15 9.81 19.8 19.8 0 0 1 .08 1.18 2 2 0 0 1 2.06 0h3a2 2 0 0 1 2 1.72 12.7 12.7 0 0 0 .7 2.86 2 2 0 0 1-.45 2.11L6.1 8.53a16 16 0 0 0 9.37 9.37l1.84-1.21a2 2 0 0 1 2.11-.45 12.7 12.7 0 0 0 2.86.7 2 2 0 0 1 1.72 1.98z"/></svg>
+          聯繫我們
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="reveal">智慧派車，效率新世代</h1>
+        <p class="lead reveal" style="transition-delay:.08s">以創新演算法與友善介面，從司機報到、車輛設定、材積智慧路徑，到即時追蹤與動態調整，全面升級你的物流派送流程。</p>
+        <div class="actions reveal" style="transition-delay:.14s">
+          <a class="btn primary" href="#features">立即了解</a>
+          <a class="btn" href="#contact">預約 Demo</a>
+        </div>
+        <div class="badges reveal" style="transition-delay:.22s">
+          <span class="badge">跨平台｜手機 & 平板</span>
+          <span class="badge">材積智慧路徑</span>
+          <span class="badge">即時配送追蹤</span>
+          <span class="badge">多倉交接</span>
+        </div>
+      </div>
+
+      <div class="hero-card reveal" style="transition-delay:.12s">
+        <div class="hero-map" aria-hidden="true">
+          <div class="route"></div>
+          <span class="pin" style="left:18%; top:32%"></span>
+          <span class="pin" style="left:62%; top:48%"></span>
+          <span class="pin" style="left:76%; top:22%"></span>
+          <span class="pin" style="left:40%; top:70%"></span>
+        </div>
+        <div class="badges" style="margin-top:14px">
+          <span class="badge">派車狀態：即時更新</span>
+          <span class="badge">預估抵達：14:32</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="why">
+    <div class="container">
+      <h2 class="section-title reveal">為什麼需要智慧派車？</h2>
+      <p class="section-desc reveal" style="transition-delay:.06s">市場即時性需求提升、人工調度易失誤，導入智慧派車可帶來效率與競爭優勢，同時精準掌握運輸進度。</p>
+
+      <div class="row">
+        <div class="card reveal">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>效率提升</h3>
+          <p class="meta">以系統化流程與最佳化路徑縮短配送時間，降低人工溝通成本。</p>
+        </div>
+        <div class="card reveal" style="transition-delay:.06s">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h11a4 4 0 0 1 0 8H7a4 4 0 1 0 0 8h13"/></svg>
+          </div>
+          <h3>可視化掌控</h3>
+          <p class="meta">配送進度與異動即時可視，管理者與客戶都能同步了解。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title reveal">系統核心功能</h2>
+      <p class="section-desc reveal" style="transition-delay:.06s">以模組化設計，從報到到追蹤，完整覆蓋配送全流程。</p>
+
+      <div class="grid cols-3">
+        <div class="card reveal">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
+          </div>
+          <h3>司機系統化報到</h3>
+          <p class="meta">取代紙本，提升司機與車輛管理效率。</p>
+        </div>
+
+        <div class="card reveal" style="transition-delay:.03s">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.31.13.65.2 1 .2a2 2 0 1 1 0 4c-.35 0-.69.07-1 .2-.61.25-1 .85-1 1.51z"/></svg>
+          </div>
+          <h3>車輛設定與優化</h3>
+          <p class="meta">納入材積、載重等參數，提升派送效能。</p>
+        </div>
+
+        <div class="card reveal" style="transition-delay:.06s">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73z"/><path d="M3.27 6.96 12 12l8.73-5.04M12 22V12"/></svg>
+          </div>
+          <h3>即時出貨單配送</h3>
+          <p class="meta">出貨單同步派送，流程即時且準確。</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+          </div>
+          <h3>材積智慧路徑規劃</h3>
+          <p class="meta">根據材積/時窗/地理條件計算當日最佳路線。</p>
+        </div>
+
+        <div class="card reveal" style="transition-delay:.03s">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"/><path d="M18 2l4 4-10 10H8v-4L18 2z"/></svg>
+          </div>
+          <h3>靈活人工調整</h3>
+          <p class="meta">規劃可人工微調，貼近第一線實況。</p>
+        </div>
+
+        <div class="card reveal" style="transition-delay:.06s">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M16.24 7.76 14.12 9.88M9.88 14.12l-2.12 2.12"/></svg>
+          </div>
+          <h3>派送狀態追蹤</h3>
+          <p class="meta">即時掌控進度與異常，服務品質有保障。</p>
+        </div>
+      </div>
+
+      <div class="grid cols-3" style="margin-top:18px">
+        <div class="card reveal">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg>
+          </div>
+          <h3>多倉物流交接</h3>
+          <p class="meta">多點上貨/收貨流程最佳化，減少繞行。</p>
+        </div>
+        <div class="card reveal" style="transition-delay:.03s">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 19 5"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          </div>
+          <h3>車輛調度最佳化</h3>
+          <p class="meta">動態調整車輛與路線配置，提升資源使用率。</p>
+        </div>
+        <div class="card reveal" style="transition-delay:.06s">
+          <div class="iconwrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <h3>跨平台支援</h3>
+          <p class="meta">手機、平板、桌機一致體驗，隨時隨地操作。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="innov">
+    <div class="container">
+      <h2 class="section-title reveal">創新特色與展示</h2>
+      <p class="section-desc reveal" style="transition-delay:.06s">以互動視覺呈現動態調整、多倉交接與調度最佳化的系統能力。</p>
+      <div class="row">
+        <div class="screen reveal">
+          <div class="dashline"></div>
+        </div>
+        <div class="screen reveal" style="transition-delay:.06s">
+          <div class="dashline"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="container">
+      <h2 class="section-title reveal">導入效益</h2>
+      <p class="section-desc reveal" style="transition-delay:.06s">以數位化、可擴充的架構支援企業成長與流程透明化。</p>
+      <div class="grid cols-2">
+        <div class="card reveal">
+          <h3>智慧化管理</h3>
+          <p class="meta">以電子化流程管理，提高效率與精確性；資料可追溯、決策更即時。</p>
+        </div>
+        <div class="card reveal" style="transition-delay:.06s">
+          <h3>親切操作介面</h3>
+          <p class="meta">以人因為中心的互動與排版，降低教育訓練成本。</p>
+        </div>
+        <div class="card reveal">
+          <h3>即時物流掌控</h3>
+          <p class="meta">狀態即時同步，異常告警與回報流程簡化。</p>
+        </div>
+        <div class="card reveal" style="transition-delay:.06s">
+          <h3>系統擴充整合性</h3>
+          <p class="meta">支援與既有 ERP/WMS/CRM 等系統整合，模組化彈性擴充。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">聯繫我們</h2>
+      <p class="section-desc reveal" style="transition-delay:.06s">想看更完整的即時路徑規劃與配送追蹤？留下資訊預約 Demo。</p>
+      <div class="card reveal" style="display:grid; gap:12px; max-width:720px">
+        <form onsubmit="event.preventDefault(); alert('已送出，我們將盡快與您聯繫。')">
+          <div class="grid cols-2" style="gap:12px">
+            <input class="input" name="name" placeholder="您的姓名" required>
+            <input class="input" name="email" type="email" placeholder="Email" required>
+          </div>
+          <input class="input" name="company" placeholder="公司 / 單位">
+          <textarea class="input" name="message" placeholder="想了解的功能或痛點…" rows="4"></textarea>
+          <button class="btn primary" type="submit">送出需求</button>
+        </form>
+      </div>
+
+      <div class="chips" style="margin-top:16px">
+        <span class="chip">服務時段：週一–週五 09:30–18:30</span>
+        <span class="chip">SLA：企業版簽約提供</span>
+        <span class="chip">隱私與資安遵循</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footgrid">
+      <div>
+        <div class="brand" style="margin-bottom:6px">
+          <span class="brand-badge" aria-hidden="true"></span>
+          <strong>智慧派車</strong>
+        </div>
+        <small>© <span id="year"></span> Smart Dispatch. All rights reserved.</small>
+      </div>
+      <div style="text-align:right">
+        <small>Made for demo • 一頁式網站範本</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+  </script>
+</body>
+</html>
